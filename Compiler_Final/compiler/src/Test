@@ -1,0 +1,647 @@
+//semantic errors
+1- invalid method call undeclared function
+
+export class Test {
+  run(): void {
+    unknown();
+  }
+}
+
+
+
+
+ 2- double variable declaration :
+export class TestComponent {
+  let x = 5;
+  var x = 10;
+}
+
+
+3- undeclared variable  in interpolation :
+
+<h2>{{ selectedProduct.name }}</h2>
+
+
+4-  Missing return type in method declaration:
+
+   export class Test {
+     myFunc() {
+       let x = 5;
+     }
+   }
+
+
+
+
+6- duplicate method declaration :
+export class Test {
+
+  myFunc(): void {
+    let x = 5;
+  }
+
+  myFunc(): void {
+    let y = 10;
+  }
+
+
+}
+
+
+
+7- use of undeclared variable
+export class Test {
+    myFunc(): void {
+      x = 10;
+    }
+  }
+
+
+
+
+8- ngIf/ngFor used but CommonModule not imported in this standalone component | CommonModule
+@Component({\n" +
+                            "  selector: 'app-needs-common',\n" +
+                            "  standalone: true,\n" +
+                            "  imports: [],\n" +
+                            "  template: `\n" +
+                            "    <div *ngIf=\"flag\">Visible</div>\n" +
+                            "    <li *ngFor=\"let x of items\">{{ x }}</li>\n" +
+                            "  `\n" +
+                            "})\n" +
+                            "export class NeedsCommonComponent {\n" +
+                            "  flag = true;\n" +
+                            "  items = [1, 2, 3];\n" +
+
+                           "}
+
+
+9-Use of undeclared variable in interpolation:
+// تحقق {{ ... }} بعد اكتمال بناء الـ symbol table
+  for (PendingInterp pi : pendingInterps) {
+      if (pi.varName == null || pi.varName.isEmpty()) continue;
+
+      String name = pi.varName;
+      if (name.startsWith("this.")) name = name.substring(5);
+      String root = name.contains(".") ? name.substring(0, name.indexOf('.')) : name;
+
+      if (symbolTable.lookup(root) == null) {
+          symbolTable.addSemanticError("Use of undeclared variable in interpolation", pi.loc, pi.varName);
+      }
+  }
+  pendingInterps.clear();
+
+10- duplicate selector name
+import { Component } from '@angular/core';
+
+   @Component({
+     selector: 'app-dup',
+     template: `<p>A</p>`,
+     standalone: true
+   })
+   export class AComponent {}
+   import { Component } from '@angular/core';
+
+   @Component({
+     selector: 'app-dup', // نفس السلكتور
+     template: `<p>B</p>`,
+     standalone: true
+   })
+   export class BComponent {}
+
+
+11- component missing selector
+@Component({
+  standalone: true,
+  template: `<h1>Hello</h1>`,
+  imports: [CommonModule],
+})
+
+
+
+
+
+1-  // Component
+
+
+@Component({
+  selector: 'my-app',
+  standalone: true,
+  template: `<h1>Hello</h1>`,
+  imports: [CommonModule],
+})
+
+
+******************************************************************
+
+
+2-  // first div
+
+<div style="display: flex;">
+      <div
+        style="flex: 1; padding: 20px; border-right: 1px solid #ddd;"
+        *ngIf="selectedProduct; else noProduct"
+      >
+        <h2>{{ selectedProduct.name }}</h2>
+        <img
+          [src]="selectedProduct.image"
+          style="width: 300px; height: auto; margin-bottom: 20px;"
+        />
+        <p>{{ selectedProduct.details }}</p>
+      </div>
+      <ng-template>
+        <h2 style="padding: 20px;">Select a product</h2>
+      </ng-template>
+
+      <div style="flex: 1; padding: 20px;">
+        <div
+          style="cursor: pointer; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; padding: 10px; display: flex; align-items: center;"
+          *ngFor="let product of products"
+          (click)="selectProduct(product)"
+        >
+          <img
+            [src]="product.image"
+            style="width: 50px; height: 50px; margin-right: 10px;"
+          />
+          <h3 style="margin: 0;">{{ product.name }}</h3>
+        </div>
+      </div>
+    </div>
+
+
+******************************************************************
+
+
+3- // ngIf
+
+
+  <div
+        *ngIf="selectedProduct;
+        else noProduct"
+      >
+      </div>
+
+
+
+ // with style
+
+  <div
+        style="flex: 1; padding: 20px; border-right: 1px solid #ddd;"
+        *ngIf="selectedProduct; else noProduct"
+      >
+      </div>
+
+
+******************************************************************
+
+
+
+4- //ngFor
+
+
+  <div
+          *ngFor="let product of products"
+        >
+        </div>
+
+
+
+ // with style and click
+
+   <div
+          style="cursor: pointer; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; padding: 10px; display: flex; align-items: center;"
+          *ngFor="let product of products"
+          (click)="selectProduct(product)"
+        >
+        </div>
+
+
+
+
+******************************************************************
+
+
+5-  // style
+
+  <div
+          style="cursor: pointer; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; padding: 10px; display: flex; align-items: center;"
+        </div>
+
+
+
+******************************************************************
+
+
+6-  // pure html
+
+
+<div>
+<h2> test </h2>
+<p> test1 </p>
+</div>
+
+******************************************************************
+
+
+7- print name of selectedProduct in html
+
+
+<h2>{{ selectedProduct.name }}</h2>
+
+
+
+******************************************************************
+
+
+8- // class  export
+
+
+export class ProductDetailsComponent {
+  selectedProduct: { name: string; image: string; details: string } | null =
+    null;
+
+  products = [
+    {
+      name: 'Product 1',
+      image: 'assets/Capture.PNG',
+      details: 'Details about Product 1',
+    },
+    {
+      name: 'Product 2',
+      image: 'assets/Capture1.PNG',
+      details: 'Details about Product 2',
+    },
+    {
+      name: 'Product 3',
+      image: 'assets/Capture2.PNG',
+      details: 'Details about Product 3',
+    },
+  ];
+
+  selectProduct(product: {
+    name: string;
+    image: string;
+    details: string;
+  }): void {
+    this.selectedProduct = product;
+  }
+}
+
+
+******************************************************************
+
+
+// 9- empty class
+
+
+ export class ProductDetailsComponent {}
+
+
+******************************************************************
+
+
+// 10- let variable
+
+export class test {
+let x = 4 ;
+z = 10 ;
+}
+
+******************************************************************
+
+// 11- var variable
+
+export class test {
+var x = 4 ;
+}
+
+******************************************************************
+
+// 12- const variable
+
+export class test {
+const x = 4 ;
+}
+
+******************************************************************
+
+// 13- print statement
+
+
+export class test {
+
+console.log("eyad");
+
+}
+
+******************************************************************
+
+// 14- method declaration without parameters
+
+export class test {
+c():int {
+}
+}
+
+
+ export class Example {
+  showMessage(): void {
+    exampleService.logMessage('Hello from Service!');
+  }
+  }
+
+******************************************************************
+
+// 15-  method declaration with parameters
+
+export class test {
+c(name:eyad):int {
+name = Mirella ;
+}
+}
+
+
+******************************************************************
+
+
+// 16-  template without body
+
+
+
+@Component({
+  selector: 'app-product-details',
+  standalone: true,
+
+  // Template Definition - test template (with or without html tags)
+  template: `
+
+  `,
+  imports: [CommonModule],
+})
+
+******************************************************************
+
+// 17- second div
+
+
+ <div style="flex: 1; padding: 20px;">
+        <div
+          style="cursor: pointer; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; padding: 10px; display: flex; align-items: center;"
+          *ngFor="let product of products"
+          (click)="selectProduct(product)"
+        >
+          <img
+            [src]="product.image"
+            style="width: 50px; height: 50px; margin-right: 10px;"
+          />
+          <h3 style="margin: 0;">{{ product.name }}</h3>
+        </div>
+      </div>
+    </div>
+
+
+******************************************************************
+
+
+//18 - import
+
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+
+
+******************************************************************
+
+
+
+//19 - boolean variable
+
+export class test {
+
+ismale = true ;
+let gender = false ;
+
+}
+
+******************************************************************
+
+
+
+// 20- test all the code
+
+
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+// Component Definition - test component with template
+@Component({
+  selector: 'app-product-details',
+  standalone: true,
+
+  // Template Definition - test template (with or without html tags)
+  template: `
+    <div style="display: flex;">
+      <div
+        style="flex: 1; padding: 20px; border-right: 1px solid #ddd;"
+        *ngIf="selectedProduct; else noProduct"
+      >
+        <h2>{{ selectedProduct.name }}</h2>
+        <img
+          [src]="selectedProduct.image"
+          style="width: 300px; height: auto; margin-bottom: 20px;"
+        />
+        <p>{{ selectedProduct.details }}</p>
+      </div>
+      <ng-template #noProduct>
+        <h2 style="padding: 20px;">Select a product</h2>
+      </ng-template>
+
+      <div style="flex: 1; padding: 20px;">
+        <div
+          style="cursor: pointer; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; padding: 10px; display: flex; align-items: center;"
+          *ngFor="let product of products"
+          (click)="selectProduct(product)"
+        >
+          <img
+            [src]="product.image"
+            style="width: 50px; height: 50px; margin-right: 10px;"
+          />
+          <h3 style="margin: 0;">{{ product.name }}</h3>
+        </div>
+      </div>
+    </div>
+  `,
+  imports: [CommonModule],
+})
+
+// Class Definition - test class (with or without body)
+export class ProductDetailsComponent {
+  selectedProduct: { name: string; image: string; details: string } | null =
+    null;
+
+  products = [
+    {
+      name: 'Product 1',
+      image: 'assets/Capture.PNG',
+      details: 'Details about Product 1',
+    },
+    {
+      name: 'Product 2',
+      image: 'assets/Capture1.PNG',
+      details: 'Details about Product 2',
+    },
+    {
+      name: 'Product 3',
+      image: 'assets/Capture2.PNG',
+      details: 'Details about Product 3',
+    },
+  ];
+
+  selectProduct(product: {
+    name: string;
+    image: string;
+    details: string;
+  }): void {
+    this.selectedProduct = product;
+  }
+}
+
+******************************************************************
+
+// 21 test print in @Component
+
+
+@Component({
+  selector: 'app-product-details',
+  standalone: true,
+
+  // Template Definition - test template (with or without html tags)
+  template: `
+  console.log("test2") ;
+  `,
+  imports: [CommonModule],
+
+})
+
+******************************************************************
+
+
+
+// 22  class with extend
+
+
+export class test extends test2{
+
+console.log("okay");
+
+}
+
+******************************************************************
+
+// 23  class with  implements
+
+
+export class ProductDetailsComponent implements newclass {
+  selectedProduct: { name: string; image: string; details: string } | null =
+    null;
+
+  products = [
+    {
+      name: 'Product 1',
+      image: 'assets/Capture.PNG',
+      details: 'Details about Product 1',
+    },
+    {
+      name: 'Product 2',
+      image: 'assets/Capture1.PNG',
+      details: 'Details about Product 2',
+    },
+    {
+      name: 'Product 3',
+      image: 'assets/Capture2.PNG',
+      details: 'Details about Product 3',
+    },
+  ];
+
+
+}
+
+
+******************************************************************
+
+// 24  object in class
+
+
+
+export class ProductDetailsComponent {
+
+  products = [
+    {
+      name: 'Product 1',
+      image: 'assets/Capture.PNG',
+      details: 'Details about Product 1',
+    },
+    {
+      name: 'Product 2',
+      image: 'assets/Capture1.PNG',
+      details: 'Details about Product 2',
+    },
+    {
+      name: 'Product 3',
+      image: 'assets/Capture2.PNG',
+      details: 'Details about Product 3',
+    },
+  ];
+
+
+}
+
+******************************************************************
+
+// 25  class implements from 2 classes
+
+
+export class myclass implements class2 , class3 {
+
+}
+
+
+******************************************************************
+
+
+// 26  access modifiers in class
+
+
+export class myclass {
+public x = 10 ;
+private z = 20 ;
+protected h = 30 ;
+
+}
+
+
+******************************************************************
+
+// 27  abstract class
+
+abstract class Animal {
+abstract makeSound(): void;
+move(): void {
+        console.log("The animal is moving.");
+    }
+}
+
+******************************************************************
+
+
+// 28   Arrays
+
+
+export class ExampleComponent {
+  public numbers: number[] = [1, 2, 3, 4, 5];
+  private names: string[] = ['Alice', 'Bob', 'Charlie'];
+  protected flags: boolean[] = [true, false, true];
+}
+
+******************************************************************
+
