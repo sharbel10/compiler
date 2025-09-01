@@ -6,7 +6,7 @@ import java.util.List;
 public class ClassBodyNode extends ASTNode {
     private final List<PropertyNode> properties = new ArrayList<>();
     private final List<MethodNode> methods = new ArrayList<>();
-    private final List<ASTNode> statements = new ArrayList<>();  // ✅ مضاف
+    private final List<ASTNode> statements = new ArrayList<>();
 
     public void addProperty(PropertyNode property) {
         properties.add(property);

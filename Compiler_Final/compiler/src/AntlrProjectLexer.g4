@@ -111,7 +111,7 @@ HTML_COMMENT: '<!--' .*? '-->' -> skip;
 
 // Whitespace
 WS: [ \t\r\n]+ -> skip;
-TEMPLATE_LITERAL: '`' .*? '`';
+TEMPLATE_LITERAL: '' .*? '';
 HASH: '#';
 
 
@@ -129,3 +129,16 @@ ALT: 'alt';
 
 // Print
 PRINT : 'console.log' ;
+
+// Navigation
+ROUTER: 'Router';
+NAVIGATE: 'navigate';
+ROUTE: 'route';
+ACTIVATED_ROUTE: 'ActivatedRoute';
+
+// State Management
+STORE: 'Store';
+SELECT: 'select';
+DISPATCH: 'dispatch';
+ACTION: 'Action';
+STATE: 'State';

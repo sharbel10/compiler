@@ -1,0 +1,61 @@
+// NODE DUMP — extracted inline styles (not used at runtime)
+[
+CssContent{
+
+/* inline #1 */
+color:#777; font-size:13px;
+
+/* inline #2 */
+margin-left:8px; color:#b85;
+
+/* inline #3 */
+width:100%;
+
+/* inline #4 */
+padding:8px; border:1px solid #ccc; border-radius:6px; min-width:200px;
+
+/* inline #5 */
+display:flex; align-items:center; gap:8px;
+
+/* inline #6 */
+display:none
+
+/* inline #7 */
+display:flex; align-items:center; gap:8px;
+
+/* inline #8 */
+display:flex; gap:8px; align-items:center; margin-top:8px;
+
+/* inline #9 */
+color:crimson; margin-top:8px;
+
+/* inline #10 */
+margin-top:8px; color:#666; font-size:13px;
+
+/* inline #11 */
+width:300px; height:200px; display:flex; align-items:center; justify-content:center; border:1px dashed #ddd; border-radius:6px;
+
+/* inline #12 */
+padding:20px 0;
+
+/* inline #13 */
+text-decoration:none; color:inherit; display:flex; align-items:center; padding:8px; gap:12px;
+
+/* inline #14 */
+width:50px; height:50px; object-fit:cover; border-radius:4px;
+
+/* inline #15 */
+flex:1; min-width:0;
+
+/* inline #16 */
+margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+
+/* inline #17 */
+display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+
+/* inline #18 */
+margin-left:12px; display:flex; gap:6px;
+
+}
+]
+/* ============================= */

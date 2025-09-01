@@ -10,6 +10,8 @@ programEntry
   | componentDefinition  #ComponentDef
   | classDefinition      #ClassDef
   | pureHtmlDefinition   #HtmlPureDef
+  | navigationStatement    #NavigationStmt
+  | storeStatement         #StoreStmt
   ;
 
 // Import Statement
@@ -92,7 +94,7 @@ classBodyEntry
 printStatment: PRINT LPAREN (STRING | ID | NUMBER) RPAREN SEMICOLON;
 
 // Property Declaration
-propertyDeclaration: visibilityModifier? (LET | VAR | CONST)? ID (COLON type)? (LBRACKET RBRACKET)? EQ value SEMICOLON;
+propertyDeclaration: visibilityModifier? (LET | VAR | CONST)? ID (COLON type)? (LBRACKET RBRACKET)? EQ (~';')+ SEMICOLON;
 
 // Method Declaration
 methodDeclaration: ABSTRACT? ID LPAREN parameterList? RPAREN (COLON type)? methodBody;
@@ -179,3 +181,30 @@ argumentList: expr+=expression (COMMA expr+=expression)*;
   text: STRING;
 
   qualifiedName: RETURN | STRING | ID (DOT ID)*;
+
+// Navigation Statements
+navigationStatement
+    : ROUTER DOT NAVIGATE LPAREN STRING (COMMA navigationOptions)? RPAREN SEMICOLON
+    ;
+
+navigationOptions
+    : LBRACE navigationOption (COMMA navigationOption)* RBRACE
+    ;
+
+navigationOption
+    : ID COLON value
+    ;
+// Store Actions
+storeStatement
+    : STORE DOT DISPATCH LPAREN action=ID RPAREN SEMICOLON
+    | STORE DOT SELECT LPAREN stateSelector=STRING RPAREN SEMICOLON
+    ;
+
+// Action Definition
+actionDefinition
+    : EXPORT? CONST ID EQ NEW ACTION LPAREN actionPayload? RPAREN SEMICOLON
+    ;
+
+actionPayload
+    : LBRACE keyValuePair (COMMA keyValuePair)* RBRACE
+    ;
